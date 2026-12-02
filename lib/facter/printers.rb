@@ -14,10 +14,12 @@ Facter.add(:printers) do
     output.each_line do |line|
       if line =~ /^printer\s+(\S+)\s+is\s+(.+)$/
         printer_name = Regexp.last_match(1)
-        printer_status = Regexp.last_match(2).strip
+        printer_state = Regexp.last_match(2).strip
+        printer_enabled = Regexp.last_match(4).strip
 
         printers[printer_name] = {
-          'status' => printer_status
+          'state' => printer_state,
+          'enabled' => printer_enabled, 
         }
       end
     end
